@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swetha &amp; Prasanna — Wedding Invitation</title>
+<meta name="description" content="You are cordially invited to the wedding of P. Swetha & G. Prasanna — 23rd August 2026, Swapna Thirumana Mandapam, Urapakkam." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Marcellus&family=Petit+Formal+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --forest:      #0B3D2E;
+    --forest-deep: #072B21;
+    --emerald:     #1F6E52;
+    --plum:        #5B2A55;
+    --plum-deep:   #3E1B3A;
+    --gold:        #C6A15B;
+    --gold-light:  #E9CD8D;
+    --ivory:       #FBF6EE;
+    --ivory-2:     #F1E6D3;
+    --ink:         #2A211A;
+    --ink-soft:    #6B5C4C;
+    --shadow: 0 24px 50px rgba(7,43,33,0.25);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--gold-light); color:var(--forest-deep); }
+
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    color:var(--forest-deep);
+  }
+  .script{ font-family:'Petit Formal Script', cursive; font-weight:400; }
+  .eyebrow{
+    font-family:'Marcellus', serif;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--gold);
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- PRELOADER ---------- */
+  #preloader{
+    position:fixed; inset:0; z-index:9999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(233,205,141,.14), transparent 55%),
+      linear-gradient(160deg, var(--forest-deep), var(--forest) 55%, var(--plum-deep));
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #preloader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .pl-ring{ position:relative; width:100px; height:100px; margin-bottom:1.4rem; }
+  .pl-ring svg{ width:100%; height:100%; animation:spin 3.4s linear infinite; }
+  .pl-ring .flame{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-58%);
+    font-size:1.7rem;
+    animation:flicker 1.4s ease-in-out infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes flicker{
+    0%,100%{ transform:translate(-50%,-58%) scale(1); opacity:1; }
+    50%{ transform:translate(-50%,-62%) scale(1.12); opacity:.85; }
+  }
+  .pl-mono{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600;
+    font-size:1.7rem; color:var(--gold-light); letter-spacing:.04em;
+    opacity:0; animation:fadeUp 1s ease .3s forwards;
+  }
+  .pl-label{
+    margin-top:.6rem; font-family:'Marcellus', serif; font-size:.66rem;
+    letter-spacing:.32em; text-transform:uppercase; color:rgba(251,246,238,.55);
+    opacity:0; animation:fadeUp 1s ease .55s forwards;
+  }
+  .pl-dots{ display:inline-flex; gap:4px; margin-left:6px; vertical-align:middle; }
+  .pl-dots span{ width:4px; height:4px; border-radius:50%; background:var(--gold-light); animation:dotPulse 1.2s ease-in-out infinite; }
+  .pl-dots span:nth-child(2){ animation-delay:.15s; }
+  .pl-dots span:nth-child(3){ animation-delay:.3s; }
+  @keyframes dotPulse{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal.d1{ transition-delay:.1s; }
+  .reveal.d2{ transition-delay:.22s; }
+  .reveal.d3{ transition-delay:.34s; }
+  .reveal.d4{ transition-delay:.46s; }
+
+  /* ---------- STICKY NAV ---------- */
+  .site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    display:flex; align-items:center; justify-content:center; gap:2.2rem;
+    padding:.85rem 1rem;
+    background:rgba(7,43,33,0);
+    backdrop-filter:blur(0px);
+    transform:translateY(-100%);
+    transition:transform .5s ease, background .4s ease, backdrop-filter .4s ease, box-shadow .4s ease;
+  }
+  .site-nav.show{
+    transform:translateY(0);
+    background:rgba(7,43,33,.78);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+  }
+  .site-nav a{
+    font-family:'Marcellus', serif; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ivory-2); opacity:.85; transition:opacity .25s ease, color .25s ease;
+    position:relative; padding-bottom:3px;
+  }
+  .site-nav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold-light);
+    transition:width .3s ease;
+  }
+  .site-nav a:hover{ opacity:1; color:var(--gold-light); }
+  .site-nav a:hover::after{ width:100%; }
+  @media (max-width:520px){ .site-nav{ gap:1.2rem; } .site-nav a{ font-size:.6rem; letter-spacing:.14em;} }
+
+  /* ---------- ORNAMENTS ---------- */
+  .toran{ position:absolute; top:0; left:0; right:0; height:70px; display:flex; justify-content:space-evenly; pointer-events:none; z-index:3; }
+  .toran span{
+    display:block; width:2px; height:38px;
+    background:linear-gradient(var(--gold-light), transparent);
+    transform-origin:top center; animation:sway 3.4s ease-in-out infinite; position:relative;
+  }
+  .toran span::after{
+    content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    box-shadow:0 0 8px rgba(198,161,91,.7);
+  }
+  .toran span:nth-child(odd){ animation-delay:.3s; }
+  .toran span:nth-child(3n){ animation-delay:.9s; height:46px;}
+  .toran span:nth-child(4n){ animation-delay:1.4s; height:30px;}
+  @keyframes sway{ 0%,100%{ transform:rotate(-6deg);} 50%{ transform:rotate(6deg);} }
+
+  .petals{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .petal{ position:absolute; top:-5%; width:8px; height:8px; background:var(--gold-light); border-radius:60% 0 60% 0; opacity:.5; animation:fall linear infinite; }
+  .petal:nth-child(1){ left:8%;  animation-duration:9s;  animation-delay:0s;  }
+  .petal:nth-child(2){ left:22%; animation-duration:11s; animation-delay:2s; width:6px; height:6px;}
+  .petal:nth-child(3){ left:38%; animation-duration:8s;  animation-delay:4s; }
+  .petal:nth-child(4){ left:55%; animation-duration:12s; animation-delay:1s; width:5px; height:5px;}
+  .petal:nth-child(5){ left:70%; animation-duration:10s; animation-delay:3s; }
+  .petal:nth-child(6){ left:85%; animation-duration:9.5s;animation-delay:5s; width:7px; height:7px;}
+  .petal:nth-child(7){ left:95%; animation-duration:13s; animation-delay:2.5s; }
+  @keyframes fall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.5; } 90%{ opacity:.35; }
+    100%{ transform:translateY(105vh) rotate(220deg); opacity:0; }
+  }
+
+  .amp{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.8rem; color:var(--gold); margin:.3rem 0; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding:64px 1.4rem 3rem;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(233,205,141,.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(91,42,85,.35), transparent 50%),
+      linear-gradient(165deg, var(--forest-deep), var(--forest) 65%);
+    text-align:center; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background-image:radial-gradient(var(--gold-light) .6px, transparent .6px);
+    background-size:28px 28px; opacity:.06; pointer-events:none;
+  }
+  .hero-frame{
+    position:absolute; inset:14px; border:1px solid rgba(233,205,141,.35); border-radius:20px;
+    pointer-events:none; z-index:2;
+  }
+
+  .medallion{
+    width:60px; height:60px; margin:1.4rem auto .8rem; position:relative; z-index:3;
+    border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle, rgba(233,205,141,.08), transparent 70%);
+  }
+  .medallion span{ font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--gold-light); font-size:1.15rem; }
+
+  .hero .eyebrow-script{
+    font-family:'Petit Formal Script', cursive; font-size:1.5rem; color:var(--gold-light);
+    margin-bottom:.6rem; position:relative; z-index:3;
+  }
+
+  .names{ display:flex; flex-direction:column; gap:.15rem; margin-bottom:.4rem; position:relative; z-index:3; }
+  .names .name{ font-size:clamp(2.3rem, 8.6vw, 3.4rem); line-height:1.05; letter-spacing:.01em; color:var(--ivory); }
+  .names .qual{ font-family:'Marcellus', serif; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-light); margin-top:.3rem; }
+  .names .parent{ font-size:.8rem; color:rgba(251,246,238,.7); font-style:italic; margin-top:.15rem; }
+
+  .hero-invite-line{
+    max-width:340px; margin:1rem auto 0; font-size:.9rem; line-height:1.7;
+    color:rgba(251,246,238,.75); font-style:italic; position:relative; z-index:3;
+  }
+
+  /* Arch photo frame */
+  .arch-wrap{ position:relative; z-index:3; margin:1.8rem auto 1.2rem; }
+  .arch-frame{
+    width:230px; height:300px;
+    border-radius:130px 130px 10px 10px;
+    overflow:hidden;
+    border:3px solid var(--gold);
+    box-shadow:0 20px 45px rgba(0,0,0,.35), inset 0 0 0 4px rgba(233,205,141,.25);
+    position:relative;
+  }
+  .arch-frame img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .arch-glow{
+    position:absolute; inset:-14px; border-radius:145px 145px 20px 20px;
+    border:1px solid rgba(233,205,141,.4); pointer-events:none;
+  }
+
+  .date-pill{
+    margin:1rem auto 0; display:inline-flex; align-items:center; gap:.6rem;
+    background:rgba(233,205,141,.1); border:1px solid var(--gold);
+    color:var(--gold-light); padding:.65rem 1.4rem; border-radius:999px;
+    font-family:'Marcellus', serif; letter-spacing:.08em; font-size:.84rem;
+    position:relative; z-index:3;
+  }
+  .date-pill .dot{ width:5px; height:5px; border-radius:50%; background:var(--gold-light); }
+
+  .scroll-cue{
+    margin-top:1.8rem; display:flex; flex-direction:column; align-items:center; gap:.4rem;
+    color:rgba(251,246,238,.6); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+    z-index:3; position:relative;
+  }
+  .scroll-cue .chevron{
+    width:9px; height:9px; border-right:1.5px solid var(--gold-light); border-bottom:1.5px solid var(--gold-light);
+    transform:rotate(45deg); animation:bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes bounce{ 0%,100%{ transform:rotate(45deg) translate(0,0); opacity:.5;} 50%{ transform:rotate(45deg) translate(4px,4px); opacity:1;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:5.5rem 1.4rem; position:relative; }
+  .section-inner{ max-width:660px; margin:0 auto; text-align:center; }
+  .section-title{ font-size:clamp(1.9rem, 6vw, 2.6rem); margin:.3rem 0 .6rem; }
+  .section-lead{ color:var(--ink-soft); font-size:.92rem; max-width:420px; margin:0 auto; line-height:1.75; }
+
+  /* ---------- FAMILIES ---------- */
+  .families{ background:var(--ivory); }
+  .families-grid{ display:grid; grid-template-columns:1fr auto 1fr; gap:1.4rem; align-items:center; margin-top:2.8rem; text-align:center; }
+  .family-card{
+    background:var(--ivory-2); border-radius:20px; padding:2rem 1.2rem;
+    transition:transform .35s ease, box-shadow .35s ease;
+    border:1px solid rgba(198,161,91,.3); position:relative;
+  }
+  .family-card::before{
+    content:''; position:absolute; top:10px; left:10px; right:10px; bottom:10px;
+    border:1px solid rgba(198,161,91,.25); border-radius:14px; pointer-events:none;
+  }
+  .family-card:hover{ transform:translateY(-6px); box-shadow:0 18px 34px rgba(11,61,46,.14); }
+  .family-card h3{ font-size:1.75rem; margin-bottom:.35rem; }
+  .family-card .role{ font-family:'Marcellus', serif; font-size:.62rem; letter-spacing:.24em; text-transform:uppercase; color:var(--plum); margin-bottom:.6rem; }
+  .family-card .qual{ font-size:.72rem; color:var(--ink-soft); letter-spacing:.05em; margin-bottom:.6rem; }
+  .family-card .lineage{ font-size:.82rem; line-height:1.6; color:var(--ink-soft); }
+  .families-grid .center-orn{ font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--plum); font-size:2.4rem; }
+
+  @media (max-width:560px){
+    .families-grid{ grid-template-columns:1fr; }
+    .families-grid .center-orn{ order:2; }
+    .families-grid .family-card:nth-child(1){ order:1; }
+    .families-grid .family-card:nth-child(3){ order:3; }
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background:var(--ivory-2); }
+  .gallery-grid{ margin-top:2.8rem; display:grid; grid-template-columns:repeat(2, 1fr); grid-auto-rows:150px; gap:.7rem; }
+  .gallery-item{
+    position:relative; overflow:hidden; border-radius:14px; cursor:pointer;
+    border:1px solid rgba(198,161,91,.35); box-shadow:0 10px 24px rgba(11,61,46,.14);
+  }
+  .gallery-item img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .gallery-item::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(11,61,46,.6));
+    opacity:0; transition:opacity .4s ease;
+  }
+  .gallery-item::before{
+    content:'⤢'; position:absolute; right:10px; bottom:8px; color:var(--ivory);
+    font-size:1rem; z-index:2; opacity:0; transition:opacity .4s ease;
+  }
+  .gallery-item:hover img{ transform:scale(1.08); }
+  .gallery-item:hover::after, .gallery-item:hover::before{ opacity:1; }
+  .gallery-item.tall{ grid-row:span 2; }
+  .gallery-item.wide{ grid-column:span 2; }
+  @media (min-width:620px){ .gallery-grid{ grid-template-columns:repeat(4, 1fr); grid-auto-rows:170px; } }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:2000; background:rgba(7,20,15,.94);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s ease; padding:1.4rem;
+  }
+  .lightbox.open{ opacity:1; visibility:visible; }
+  .lightbox img{
+    max-width:min(92vw, 620px); max-height:82vh; border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5); border:1px solid rgba(233,205,141,.3);
+  }
+  .lb-close, .lb-nav{
+    position:absolute; background:rgba(251,246,238,.1); border:1px solid rgba(233,205,141,.4);
+    color:var(--ivory); width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .lb-close:hover, .lb-nav:hover{ background:rgba(233,205,141,.25); transform:scale(1.06); }
+  .lb-close{ top:1.2rem; right:1.2rem; }
+  .lb-nav.prev{ left:1.2rem; top:50%; transform:translateY(-50%); }
+  .lb-nav.next{ right:1.2rem; top:50%; transform:translateY(-50%); }
+  @media (max-width:560px){ .lb-nav.prev{ left:.5rem; } .lb-nav.next{ right:.5rem; } .lb-close{ top:.7rem; right:.7rem; } }
+
+  /* ---------- EVENTS ---------- */
+  .events{ background:linear-gradient(165deg, var(--plum-deep), var(--forest-deep)); color:var(--ivory); }
+  .events .section-title, .events h3{ color:var(--ivory); }
+  .events .section-lead{ color:rgba(251,246,238,.78); }
+  .events .eyebrow{ color:var(--gold-light); }
+
+  .event-cards{ margin-top:2.8rem; display:grid; gap:1.3rem; }
+  .event-card{
+    background:rgba(251,246,238,.06); border:1px solid rgba(233,205,141,.35); border-radius:20px;
+    padding:1.9rem 1.5rem; text-align:left; display:grid; grid-template-columns:auto 1fr; gap:1.2rem; align-items:center;
+    transition:transform .35s ease, background .35s ease;
+  }
+  .event-card:hover{ transform:translateY(-5px); background:rgba(251,246,238,.1); }
+  .event-card .icon{
+    width:58px; height:58px; border-radius:50%; overflow:hidden;
+    background:var(--forest-deep) center/cover no-repeat; border:1px solid var(--gold-light);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .event-card .icon.photo{ background-image:url('assets/kalasham.png'); }
+  .event-card .icon svg{ width:24px; height:24px; }
+  .event-card .ev-label{ font-family:'Marcellus', serif; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-light); }
+  .event-card h3{ font-size:1.55rem; margin:.2rem 0 .3rem; }
+  .event-card p{ font-size:.85rem; color:rgba(251,246,238,.85); line-height:1.6; }
+  .event-card .venue-name{ color:var(--gold-light); font-weight:500; }
+  .cal-btn{
+    margin-top:.8rem; display:inline-flex; align-items:center; gap:.4rem;
+    font-family:'Marcellus', serif; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--forest-deep); background:var(--gold-light); padding:.5rem .9rem; border-radius:999px;
+    cursor:pointer; border:none; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cal-btn:hover{ transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.28); }
+
+  .countdown-wrap{ margin-top:2.6rem; display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; }
+  .cd-block{
+    background:rgba(251,246,238,.08); border:1px solid rgba(233,205,141,.3); border-radius:14px;
+    padding:.9rem 1.1rem; min-width:74px; transition:transform .3s ease;
+  }
+  .cd-block:hover{ transform:translateY(-3px); }
+  .cd-block .num{ font-family:'Cormorant Garamond', serif; font-size:2rem; color:var(--ivory); display:block; line-height:1; }
+  .cd-block .label{ font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-light); margin-top:.35rem; display:block; }
+
+  /* ---------- VENUE ---------- */
+  .venue{ background:var(--ivory); }
+  .venue-photo{ width:190px; margin:0 auto 1.6rem; filter:drop-shadow(0 14px 24px rgba(11,61,46,.3)); }
+  .venue-address{ margin-top:.6rem; font-size:1.05rem; color:var(--ink); }
+  .venue-address small{ display:block; font-size:.82rem; color:var(--ink-soft); margin-top:.3rem; }
+  .map-frame{ margin-top:1.9rem; border-radius:18px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--ivory-2); }
+  .map-frame iframe{ width:100%; height:280px; border:0; display:block; filter:saturate(.9); }
+  .venue-actions{ margin-top:1.5rem; display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:.5rem; padding:.85rem 1.7rem; border-radius:999px;
+    font-family:'Marcellus', serif; letter-spacing:.08em; font-size:.82rem;
+    transition:transform .25s ease, box-shadow .25s ease; cursor:pointer; border:none;
+  }
+  .btn-primary{ background:var(--plum); color:var(--ivory); box-shadow:0 14px 26px rgba(91,42,85,.32); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 18px 32px rgba(91,42,85,.42); }
+  .btn-outline{ background:transparent; color:var(--forest-deep); border:1px solid var(--forest-deep); }
+  .btn-outline:hover{ background:var(--forest-deep); color:var(--ivory); transform:translateY(-2px); }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ background:var(--forest-deep); color:var(--ivory-2); text-align:center; padding:4.5rem 1.4rem 3rem; position:relative; overflow:hidden; }
+  .footer .monogram{ font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--gold-light); font-size:2.8rem; margin-bottom:.6rem; }
+  .footer .thanks-script{ font-family:'Petit Formal Script', cursive; font-size:1.65rem; color:var(--gold-light); margin-bottom:.7rem; }
+  .footer p{ font-size:.85rem; max-width:340px; margin:0 auto; line-height:1.85; color:rgba(251,246,238,.75); }
+  .footer .sign{ margin-top:1.7rem; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.25rem; color:var(--ivory); }
+  .footer .credit{ margin-top:2.3rem; font-size:.65rem; letter-spacing:.1em; color:rgba(251,246,238,.4); }
+
+  @media (min-width:640px){ .event-cards{ grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader">
+  <div class="pl-ring">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="#C6A15B" stroke-width="1" stroke-dasharray="4 8"/>
+      <circle cx="50" cy="50" r="35" stroke="#E9CD8D" stroke-width="1" stroke-dasharray="1 6"/>
+    </svg>
+    <span class="flame">🪔</span>
+  </div>
+  <p class="pl-mono">S &amp; P</p>
+  <p class="pl-label">Preparing your invitation<span class="pl-dots"><span></span><span></span><span></span></span></p>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav class="site-nav" id="siteNav">
+  <a href="#families">Family</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#events">Events</a>
+  <a href="#venue">Venue</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="toran" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <div class="medallion hero-el"><span>&amp;</span></div>
+
+  <p class="eyebrow-script hero-el">Together with their families</p>
+
+  <div class="names hero-el">
+    <span class="name display">P. Swetha</span>
+    <span class="qual">B.Pharm, MBA</span>
+    <span class="parent">D/O D. Prithvi &amp; P. Lakshmi</span>
+  </div>
+
+  <div class="amp hero-el" style="color:var(--gold-light)">&amp;</div>
+
+  <div class="names hero-el">
+    <span class="name display">G. Prasanna</span>
+    <span class="qual">BSc, MSc (CS&amp;IT)</span>
+    <span class="parent">S/O D. Gopal &amp; G. Sangeetha</span>
+  </div>
+
+  <p class="hero-invite-line hero-el">Cordially invite you to join the occasion of their joyous commitment</p>
+
+  <div class="arch-wrap hero-el">
+    <div class="arch-frame">
+      <img src="assets/gallery/gallery-1.jpg" alt="Swetha and Prasanna together at their engagement" />
+    </div>
+    <div class="arch-glow" aria-hidden="true"></div>
+  </div>
+
+  <div class="date-pill hero-el">
+    <span class="dot"></span> Sunday, 23rd August 2026 <span class="dot"></span>
+  </div>
+
+  <a href="#families" class="scroll-cue hero-el" aria-label="Scroll to learn more">
+    Scroll <span class="chevron"></span>
+  </a>
+</header>
+
+<!-- ================= FAMILIES ================= -->
+<section class="families" id="families">
+  <div class="section-inner reveal">
+    <p class="eyebrow">The Wedding Of</p>
+    <h2 class="section-title">Two Families, One Celebration</h2>
+    <p class="section-lead">With hearts full of joy and gratitude, we invite you to be part of the sacred beginning of our new journey together.</p>
+
+    <div class="families-grid">
+      <div class="family-card reveal d1">
+        <h3>P. Swetha</h3>
+        <p class="qual">B.Pharm, MBA</p>
+        <p class="role">The Bride</p>
+        <p class="lineage">Daughter of<br>D. Prithvi &amp; P. Lakshmi</p>
+      </div>
+
+      <div class="center-orn reveal d2" aria-hidden="true">&amp;</div>
+
+      <div class="family-card reveal d3">
+        <h3>G. Prasanna</h3>
+        <p class="qual">BSc, MSc (CS&amp;IT)</p>
+        <p class="role">The Groom</p>
+        <p class="lineage">Son of<br>D. Gopal &amp; G. Sangeetha</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Captured Moments</p>
+    <h2 class="section-title">Our Story So Far</h2>
+    <p class="section-lead">A few frames from our engagement — the beginning of forever.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item tall reveal d1" onclick="openLightbox(0)">
+        <img src="assets/gallery/gallery-1.jpg" alt="Swetha and Prasanna at their engagement, standing together" loading="lazy" />
+      </div>
+      <div class="gallery-item reveal d2" onclick="openLightbox(1)">
+        <img src="assets/gallery/gallery-2.jpg" alt="Swetha in traditional saree and jewellery, portrait" loading="lazy" />
+      </div>
+      <div class="gallery-item reveal d2" onclick="openLightbox(2)">
+        <img src="assets/gallery/gallery-3.jpg" alt="Prasanna and Swetha sharing a quiet moment" loading="lazy" />
+      </div>
+      <div class="gallery-item wide reveal d3" onclick="openLightbox(3)">
+        <img src="assets/gallery/gallery-4.jpg" alt="Close-up of hands exchanging rings with mehndi and bangles" loading="lazy" />
+      </div>
+      <div class="gallery-item tall reveal d3" onclick="openLightbox(4)">
+        <img src="assets/gallery/gallery-5.jpg" alt="Swetha and Prasanna holding up their rings together" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox overlay -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</div>
+  <div class="lb-nav prev" onclick="navLightbox(-1)" aria-label="Previous photo">‹</div>
+  <img id="lightbox-img" src="" alt="" />
+  <div class="lb-nav next" onclick="navLightbox(1)" aria-label="Next photo">›</div>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<section class="events" id="events">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Save The Date</p>
+    <h2 class="section-title">Celebration Schedule</h2>
+    <p class="section-lead">Two joyous evenings — please join us for either, or both.</p>
+
+    <div class="event-cards">
+      <div class="event-card reveal d1">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2c-3 3-5 6-5 9a5 5 0 0010 0c0-3-2-6-5-9z" stroke="#E9CD8D" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div>
+          <p class="ev-label">Reception</p>
+          <h3>Saturday, 22 Aug 2026</h3>
+          <p>6:00 PM onwards<br>
+          <span class="venue-name">Swapna Thirumana Mandapam</span><br>
+          G.S.T Road, Urapakkam</p>
+          <button class="cal-btn" onclick="addToCalendar('reception')">+ Add to Calendar</button>
+        </div>
+      </div>
+
+      <div class="event-card reveal d2">
+        <div class="icon photo" aria-hidden="true"></div>
+        <div>
+          <p class="ev-label">Muhurtham</p>
+          <h3>Sunday, 23 Aug 2026</h3>
+          <p>7:30 AM – 9:00 AM<br>
+          <span class="venue-name">Swapna Thirumana Mandapam</span><br>
+          G.S.T Road, Urapakkam</p>
+          <button class="cal-btn" onclick="addToCalendar('muhurtham')">+ Add to Calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="countdown-wrap reveal d3" id="countdown">
+      <div class="cd-block"><span class="num" id="cd-days">--</span><span class="label">Days</span></div>
+      <div class="cd-block"><span class="num" id="cd-hours">--</span><span class="label">Hours</span></div>
+      <div class="cd-block"><span class="num" id="cd-mins">--</span><span class="label">Mins</span></div>
+      <div class="cd-block"><span class="num" id="cd-secs">--</span><span class="label">Secs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENUE ================= -->
+<section class="venue" id="venue">
+  <div class="section-inner reveal">
+    <img class="venue-photo" src="assets/temple.png" alt="Ornate South Indian temple gopuram" />
+    <p class="eyebrow">Venue</p>
+    <h2 class="section-title">Swapna Thirumana Mandapam</h2>
+    <p class="venue-address">G.S.T Road, Urapakkam
+      <small>Muhurtham: Sun 23 Aug, 7:30–9:00 AM · Reception: Sat 22 Aug, 6:00 PM onwards</small>
+    </p>
+
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=Swapna+Thirumana+Mandapam,+GST+Road,+Urapakkam&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Map to Swapna Thirumana Mandapam, Urapakkam">
+      </iframe>
+    </div>
+
+    <div class="venue-actions">
+      <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Swapna+Thirumana+Mandapam,+GST+Road,+Urapakkam" target="_blank" rel="noopener">Get Directions →</a>
+      <button class="btn btn-outline" onclick="addToCalendar('muhurtham')">Add Muhurtham to Calendar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="reveal">
+    <div class="monogram">S &amp; P</div>
+    <p class="thanks-script">With love &amp; gratitude</p>
+    <p>Your presence is the greatest gift we could ask for. We can't wait to celebrate this joyous beginning with you.</p>
+    <p class="sign">— Swetha &amp; Prasanna</p>
+    <p class="credit">SWETHA &amp; PRASANNA · 22–23 AUGUST 2026</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- Preloader ----------
+  var MIN_SHOW = 1300;
+  var startTime = Date.now();
+  window.addEventListener('load', function(){
+    var elapsed = Date.now() - startTime;
+    var wait = Math.max(0, MIN_SHOW - elapsed);
+    setTimeout(function(){
+      document.getElementById('preloader').classList.add('hide');
+      document.querySelectorAll('.hero-el').forEach(function(el, i){
+        el.style.transition = 'opacity .8s ease, transform .8s ease';
+        el.style.transitionDelay = (i * 0.08) + 's';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    }, wait);
+  });
+  // fallback in case load event already fired or never fires quickly
+  setTimeout(function(){
+    document.getElementById('preloader').classList.add('hide');
+  }, 4000);
+
+  document.querySelectorAll('.hero-el').forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+  });
+
+  // ---------- Reveal on scroll ----------
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---------- Sticky nav ----------
+  var nav = document.getElementById('siteNav');
+  var heroEl = document.getElementById('top');
+  var navIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) nav.classList.remove('show');
+      else nav.classList.add('show');
+    });
+  }, { threshold: 0, rootMargin: '-10% 0px 0px 0px' });
+  navIO.observe(heroEl);
+
+  // ---------- Countdown ----------
+  var target = new Date('2026-08-23T07:30:00+05:30').getTime();
+  function tick() {
+    var now = Date.now();
+    var diff = target - now;
+    if (diff < 0) diff = 0;
+    document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- Lightbox ----------
+  var galleryImages = [
+    'assets/gallery/gallery-1.jpg',
+    'assets/gallery/gallery-2.jpg',
+    'assets/gallery/gallery-3.jpg',
+    'assets/gallery/gallery-4.jpg',
+    'assets/gallery/gallery-5.jpg'
+  ];
+  var lbIndex = 0;
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+
+  function openLightbox(i){
+    lbIndex = i;
+    lbImg.src = galleryImages[lbIndex];
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function navLightbox(dir){
+    lbIndex = (lbIndex + dir + galleryImages.length) % galleryImages.length;
+    lbImg.src = galleryImages[lbIndex];
+  }
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') navLightbox(1);
+    if (e.key === 'ArrowLeft') navLightbox(-1);
+  });
+
+  // ---------- Add to Calendar ----------
+  function addToCalendar(which) {
+    var events = {
+      muhurtham: {
+        title: 'Muhurtham — Swetha & Prasanna',
+        start: '20260823T020000Z',
+        end:   '20260823T033000Z',
+        loc: 'Swapna Thirumana Mandapam, GST Road, Urapakkam'
+      },
+      reception: {
+        title: 'Reception — Swetha & Prasanna',
+        start: '20260822T123000Z',
+        end:   '20260822T153000Z',
+        loc: 'Swapna Thirumana Mandapam, GST Road, Urapakkam'
+      }
+    };
+    var ev = events[which];
+    var gcalUrl = 'https://www.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(ev.title)
+      + '&dates=' + ev.start + '/' + ev.end
+      + '&location=' + encodeURIComponent(ev.loc)
+      + '&details=' + encodeURIComponent('Join us to celebrate! Details at the invitation site.');
+    window.open(gcalUrl, '_blank', 'noopener');
+  }
+</script>
+
+</body>
+</html>
